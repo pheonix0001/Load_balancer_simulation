@@ -40,5 +40,4 @@ pip install -r requirements.txt
 pytest
 ```
 
-### Author
-Original Java author: [Burmau Garba](https://github.com/BURMAUG?tab=repositories)
+
