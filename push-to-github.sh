@@ -82,10 +82,22 @@ _push_to_github() {
       _push_github_fail "No remote configured. Set GITHUB_REPO_URL or pass a remote URL when prompted."
       return 1
     fi
+    case "$url" in
+      ttps://*) url="h${url}" ;;
+      tps://*) url="ht${url}" ;;
+    esac
     git remote add "$remote" "$url" || { _push_github_fail "failed to add remote"; return 1; }
     echo "Added remote '$remote' -> $url"
   else
-    echo "Using remote '$remote' -> $(git remote get-url "$remote")"
+    url="$(git remote get-url "$remote")"
+    case "$url" in
+      ttps://*) url="h${url}" ;;
+      tps://*) url="ht${url}" ;;
+    esac
+    if [[ "$url" != "$(git remote get-url "$remote")" ]]; then
+      git remote set-url "$remote" "$url" || { _push_github_fail "failed to fix remote URL"; return 1; }
+    fi
+    echo "Using remote '$remote' -> $url"
   fi
 
   echo "Pushing branch '$branch' to '$remote'..."
