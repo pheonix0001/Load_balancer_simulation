@@ -4,8 +4,6 @@
 This is a simulation of a software Load Balancer that routes TCP network calls to
 different running instances of a radius-calculating server in a multithreaded manner.
 
-Ported from the original [Java implementation](load-balancer-simulation/).
-
 ### Features
 - Round-Robin routing
 - Sticky Round-Robin routing (stub)
@@ -40,14 +38,6 @@ PYTHONPATH=. python -m load_balancer_simulation.application
 ```bash
 pip install -r requirements.txt
 pytest
-```
-
-### Push to GitHub (any account/repo)
-```bash
-source ./push-to-github.sh "your commit message"
-# or set the remote first:
-#   export GITHUB_REPO_URL=https://github.com/ORG/REPO.git
-#   source ./push-to-github.sh
 ```
 
 ### Author
